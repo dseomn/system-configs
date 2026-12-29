@@ -45,7 +45,7 @@
   {%- if instance is none -%}
     {{ main_dir }}
   {%- else -%}
-    {{ main_dir | path_join('..', instance) }}
+    {{ main_dir | regex_replace('/+[^/]+/*$', '') | path_join(instance) }}
   {%- endif -%}
 {%- endmacro %}
 
